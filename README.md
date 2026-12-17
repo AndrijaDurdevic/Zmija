@@ -1,86 +1,84 @@
-# Zmija 
-RP3 project
+# Zmijica – Snake in C# (WinForms)
 
-# Specifikacija
+A pixelated Snake game with three stages, several kinds of food, special "teleport" moves and a versus mode
+against a computer-controlled snake. Made by a team of three as the project for the *Računarski praktikum 3* (RP3)
+course at the Faculty of Science, University of Zagreb (winter semester 2023/24).
 
-## Originalni tekst
-Igra bi se trebala sastojati od više razina različite težine. Cilj svake razine je npr. dostići određenu duljinu zmije ili neki broj bodova. 
+This is a fork of the team repository [mihapetr/Zmija](https://github.com/mihapetr/Zmija).
 
-Razine se mogu razlikovati po brzini kretanja zmije, zatim možete dodati neke dodatne prepreke s kojima se zmija ne smije sudariti, možete mijenjati i oblik prostora unutar kojeg se zmija kreće. 
+<!-- TODO: add a screenshot or GIF of gameplay here -->
 
-Također, na plohi kretanja se mogu nalaziti predmeti za koje, ako ih zmija pojede, igrač može dobiti dodatne bodove, izgubiti bodove, može prijeći na drugu razinu, može se promijeniti
-smjer kretanja zmije ili joj se duljina smanji ili poveća na neki drugi način od uobičajenog. Za neki tip "hrane" postavite da je jasno kako utječe (nekom 2-kombinacijom tipaka neka je moguće dobiti informativni prozor), dok se za drugu "hranu" ponašanje određuje slučajnim odabirom. 
+## Features
 
-Ubacite na neku razinu mogućnost da se u ovisnosti o nekim događajima pojave mjesta na kojima zmija smije preskočiti samu sebe. Da bi igra tekla dinamičnije, dozvolite brže kretanje zmije na način da pritiskanjem strelica i numeričke tipke pomaknete odjednom zmiju za određen broj polja u zadanom smjeru. S tipkom SHIFT i strelicom smjera, zmija bi trebala ići do samog ruba plohe. Uz neku drugu kombinaciju, pomakne se koliko je najviše moguće u tom smjeru, a da se ne sudari sa samom sobom. 
+- **Main menu** with *Play Game*, *Versus AI*, *Options*, *Help* and *Exit*
+- **Options** screen where every control (directions and the two teleport modifiers) can be rebound
+- **Help** screen with the current controls and rules; pressing **P** pauses the game and shows it
+- **Game over** screen with the final score
+- **Three stages** with different wall layouts that repeat (1, 2, 3, 1, 2, 3, …). Reaching the goal length
+  advances to the next stage and awards bonus points; after every third stage the level increases, the goal
+  length grows by 2 and poison removes one more segment
+- **Gaps in the outer walls**: leaving the board through a gap wraps the snake around to the opposite side
+- **Score** starts at 1000 and drops by one per move, so the score running out also ends the game
+- **Food types**
+  - standard (yellow): the snake grows by one
+  - poison (red, appears periodically): the snake loses several segments
+  - power-up (cyan, appears periodically): for a few moves the snake either can pass through itself (70 %) or
+    moves two cells per tick (30 %)
+- **Pass-through cells** (grey): cells where the snake may cross its own body without dying
+- **Special moves**
+  - hold a number key on the numpad (1–9) and press a direction: jump *n* cells in that direction
+  - hold the *teleport to edge* modifier and press a direction: move to the wall or edge in that direction
+  - hold the *teleport to self* modifier and press a direction: move as far as possible in that direction,
+    stopping just before the snake's own body (nothing happens if the body is not in that direction)
+- **Versus AI mode**: on an open 30×30 board with a grid of pass-through cells, the player and a
+  computer-controlled snake take turns moving and compete for the same food. The AI snake moves greedily
+  towards the food while avoiding both snakes' bodies. Each food eaten by the player is worth more the longer
+  the snake is; special moves are disabled in this mode.
 
-U postavkama igre igrač može sam namjestiti tipke koje mu odgovaraju za te operacije. 
+## Controls (defaults)
 
-Na nekoj od viših razina možete ubaciti i drugu zmiju kojom upravlja računalo i koja je protivnik igračevoj zmiji. Cilj je ne sudariti se sa zmijom kojom upravlja računalo. Zmije se naizmjenično pomiču. 
+| Key | Action |
+|---|---|
+| W / A / S / D | Move up / left / down / right |
+| Numpad 1–9 + direction | Jump *n* cells |
+| Shift + direction | Teleport to the edge |
+| Space + direction | Move up to the snake's own body |
+| P | Pause and show help |
 
-Također neka je moguće dobiti i određen broj pauza u igri. Možete odrediti i broj života koje zmija može potrošiti u igri.
+All movement keys and both modifiers can be changed in **Options**.
 
-# OLD WIP COMMENTS:
+## Building
 
-# BITNO
-## Upute za kloniranje repozitorija
-* u repozitoriju nema svih datoteka koje VS generira prilikom pokretanja programa nego samo one bitne za *build*
-* nakon kloniranja i otvaranja 'Zmijica.sln' trebao bi funkcionirati build projekta
-* kod push i pull naredbi se automatski preskaću datoteke opisane u '.gitignore'
+Requires Windows and Visual Studio 2022 with the *.NET desktop development* workload
+(.NET Framework 4.8).
 
-## Generalne bilješke
-* default kontrole su a,w,s,d, space, shift, numpad brojevi
+1. Open `source_code/Zmijica/Zmijica.sln`.
+2. Build and run (F5).
 
-## TODO
-### (Andrija)
-* sastaviti tekst za help screen
-* dodati svoj dio u prezentaciju
+The user interface is in English; code comments, XML documentation comments and some identifiers are
+in Croatian. The presentation (in Croatian) is in `docs/Zmijica.pptx`.
 
-### (Mihael)
-* dovršiti svoj dio prezentacije
+## Team
 
-### (Jakov?)
-* maknuti save-button s options screen-a jer se promjene odmah događaju
-* help screen mora imati "Main menu" button i "Resume button"
-* dodati svoj dio u prezentaciju ? koji dio ?
+- Mihael Petrinjak ([mihapetr](https://github.com/mihapetr))
+- Andrija Đurđević ([AndrijaDurdevic](https://github.com/AndrijaDurdevic))
+- Jakov Milinković
 
-## Izrada dokumentacije
-Kako bi generiranje dokumentacije što bolje teklo treba pogledati [XML tags](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/xmldoc/recommended-tags#general-tags).
-Iznad elemenata koda (članova, klasa, metoda, funkcija) koji se dokumentiraju stavlja se blok komentara kao u primjeru:
-```
-/// <summary>
-/// Standardna funkcija kod programiranja igara.
-/// Poziva se kod Load eventa forme. 
-/// </summary>
-public abstract void Setup();
-```
-Istražio sam kako pomoću [Doxygen](https://www.doxygen.nl/index.html) generirati dokumentaciju iz *dobro komentiranog* koda.
-Ideja je uz minimalne modifikacije koristiti XML tagove i ovaj README.md za generiranje dokumentacije/prezentacije za predaju projekta. 
-*Markdown* se koristi i za *Jupyter* bilježnice, ali evo [podsjetnik](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax). Inicjalni rezultat isprobavanja Doxygen-a je u docs direktoriju. Datoteka s ekstenzijom .rtf se može otvoriti pomoću Word-a. Jedini problem je encoding za dijakritičke znakove u hrv. jeziku. Može se s find-replace popraviti.
+## My contributions
 
-## Bazični izgled
-![basic_look](assets/Snake_basic_look.jpg)
-* uglavnom će se koristiti pravokutnici od `TableLayoutPanel` kontrole
-* ljubičasto na slici su zidovi
-* tamnozelena je glava zmije
-* svijetlozelena je tijelo zmije
-* šareni pravokutnici su jestivi objekti - vidi [Hrana](#hrana)
-## Kontrole
-## Win conditions
-## Loose conditions
-## Hrana
-## Game Menu
-### Postavke window
-### Info window
+I am Andrija Đurđević. According to `git blame -w -M -C` on the C# source files (excluding Windows Forms
+designer files and the generated `AssemblyInfo.cs`), I wrote about half of the code (1,234 of 2,509 lines).
+My parts were:
 
-# Implementacija
-## Generalno
-### Game loop
-treba prevesti : 
+- the `Snake` class (snake body, movement, wrap-around and growing/shrinking when eating) and the `Food` types
+- the food system: spawning standard food, poison and power-ups on free cells, and the power-up effects
+  (passing through itself and double-speed movement)
+- the pass-through cells and the collision checks for walls and the snake's own body
+- the movement logic of the special moves (jump *n* cells, teleport to edge, teleport to own body), built on
+  the key-handling code by Mihael
+- the computer-controlled snake (`SnakeAI`) and its integration into the versus mode
+- XML documentation comments in `Game`, `GameVersus`, `Snake` and `SnakeAI`
 
-Class hierarchy `Form > GameForm > Game` is made to ensure code sustainability. `Game` focuses on methods:
-* `Setup` : called on Form.Load event
-* `Draw` : called on Application.Idle event
-* `[InputEventHandler]` : called on input event
-
-`GameForm` is also an **abstract** class because of mentioned abstract methods implemented in the `Game` class objects.
-### `Snake`
+The window and drawing framework, the stage system, levels and scoring, menus, options and controls rebinding,
+game-over screen and the versus mode itself were written by Mihael Petrinjak; the main menu design, options
+screen layout and help screens by Jakov Milinković.
